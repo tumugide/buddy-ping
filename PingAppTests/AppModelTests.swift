@@ -1,0 +1,191 @@
+import Foundation
+import Testing
+
+@testable import Ping
+
+// MARK: Fakes
+
+final class FakeTransport: PeerTransport, @unchecked Sendable {
+    let events: AsyncStream<TransportEvent>
+    private let continuation: AsyncStream<TransportEvent>.Continuation
+    private let lock = NSLock()
+    private var _sent: [(WireMessage, String)] = []
+    private var _updates: [PeerStatus] = []
+    var failSends = false
+
+    var sent: [(message: WireMessage, to: String)] { lock.withLock { _sent.map { ($0.0, $0.1) } } }
+    var statusUpdates: [PeerStatus] { lock.withLock { _updates } }
+
+    init() { (events, continuation) = AsyncStream<TransportEvent>.makeStream() }
+
+    func start(identity: Identity, status: PeerStatus) {}
+    func update(identity: Identity, status: PeerStatus) { lock.withLock { _updates.append(status) } }
+    func stop() {}
+    func send(_ message: WireMessage, to peerId: String) async throws {
+        if failSends { throw TransportError.peerUnavailable }
+        lock.withLock { _sent.append((message, peerId)) }
+    }
+}
+
+@MainActor final class FakeFocus: FocusMonitoring {
+    var onUpdate: ((Bool, FocusAvailability) -> Void)?
+    func start() {}
+    func requestAuthorization() {}
+    func set(_ focused: Bool) { onUpdate?(focused, .authorized) }
+}
+
+@MainActor final class FakeRinger: Ringing {
+    private(set) var isRinging = false
+    private(set) var startCount = 0
+    func start(sound: String) { isRinging = true; startCount += 1 }
+    func stop() { isRinging = false }
+}
+
+@MainActor final class FakePresenter: PingPresenting {
+    private(set) var visible = false
+    func setVisible(_ visible: Bool) { self.visible = visible }
+}
+
+// MARK: Tests
+
+@Suite @MainActor struct AppModelTests {
+    let transport = FakeTransport()
+    let focus = FakeFocus()
+    let ringer = FakeRinger()
+    let presenter = FakePresenter()
+    let model: AppModel
+    let team = "test-team"
+
+    init() {
+        let defaults = UserDefaults(suiteName: "PingAppTests.\(UUID().uuidString)")!
+        model = AppModel(defaults: defaults, transport: transport, focus: focus, ringer: ringer)
+        model.presenter = presenter
+        model.updateProfile(name: "Me", teamCode: team)
+        model.start()
+    }
+
+    private func incoming(from sender: String = "bob", emoji: String = "👋", team: String? = nil) -> PingPayload {
+        PingPayload(
+            id: UUID(), fromId: sender, fromName: sender.capitalized, emoji: emoji, sentAt: .now,
+            team: team ?? Identity.hash(teamCode: self.team))
+    }
+
+    private var acksSent: [AckPayload] {
+        transport.sent.compactMap { if case .ack(let a) = $0.message { a } else { nil } }
+    }
+
+    @Test func pingRingsWhenAvailable() {
+        model.handle(.received(.ping(incoming())))
+        #expect(model.ringing.count == 1)
+        #expect(ringer.isRinging)
+        #expect(presenter.visible)
+        #expect(model.inbox.isEmpty)
+    }
+
+    @Test func acknowledgingStopsRingingAndSendsSeen() async {
+        let payload = incoming()
+        model.handle(.received(.ping(payload)))
+        model.acknowledge(model.ringing[0])
+        await model.waitForPendingSends()
+
+        #expect(!ringer.isRinging)
+        #expect(!presenter.visible)
+        #expect(model.ringing.isEmpty)
+        #expect(acksSent.map(\.state) == [.seen])
+        #expect(acksSent.first?.pingId == payload.id)
+        #expect(transport.sent.first?.to == "bob")
+    }
+
+    @Test func ringerKeepsGoingUntilEveryPingIsDismissed() {
+        model.handle(.received(.ping(incoming(from: "bob"))))
+        model.handle(.received(.ping(incoming(from: "carol"))))
+        model.acknowledge(model.ringing[0])
+        #expect(ringer.isRinging)
+        model.acknowledgeAllRinging()
+        #expect(!ringer.isRinging)
+    }
+
+    @Test func pingIsQueuedSilentlyDuringManualDND() async {
+        model.manualDND = true
+        model.handle(.received(.ping(incoming())))
+        await model.waitForPendingSends()
+
+        #expect(model.ringing.isEmpty)
+        #expect(model.inbox.count == 1)
+        #expect(ringer.startCount == 0)
+        #expect(!presenter.visible)
+        #expect(acksSent.map(\.state) == [.queued])
+    }
+
+    @Test func pingIsQueuedSilentlyDuringSystemFocus() {
+        focus.set(true)
+        model.handle(.received(.ping(incoming())))
+        #expect(model.inbox.count == 1)
+        #expect(ringer.startCount == 0)
+    }
+
+    @Test func focusStartingMidRingSilencesAndQueues() {
+        model.handle(.received(.ping(incoming())))
+        focus.set(true)
+        #expect(!ringer.isRinging)
+        #expect(!presenter.visible)
+        #expect(model.ringing.isEmpty)
+        #expect(model.inbox.count == 1)
+    }
+
+    @Test func focusChangesArePublishedToPeers() {
+        model.manualDND = true
+        focus.set(true)
+        model.manualDND = false
+        focus.set(false)
+        #expect(transport.statusUpdates == [.focus, .focus, .focus, .available])
+    }
+
+    @Test func ignoresOtherTeamsDuplicatesAndSelf() {
+        model.handle(.received(.ping(incoming(team: Identity.hash(teamCode: "other")))))
+        let payload = incoming()
+        model.handle(.received(.ping(payload)))
+        model.handle(.received(.ping(payload)))
+        model.handle(.received(.ping(incoming(from: model.id))))
+        #expect(model.ringing.count == 1)
+    }
+
+    @Test func sendingTracksDeliveryThenAcks() async {
+        let peer = Peer(id: "bob", name: "Bob", status: .available)
+        await model.send(emoji: "☕️", to: peer).value
+        #expect(model.outgoing["bob"]?.state == .delivered)
+
+        guard case .ping(let sent)? = transport.sent.last?.message else {
+            Issue.record("expected a ping to be sent")
+            return
+        }
+        #expect(sent.emoji == "☕️")
+        #expect(sent.team == Identity.hash(teamCode: team))
+
+        let hash = Identity.hash(teamCode: team)
+        model.handle(.received(.ack(AckPayload(pingId: sent.id, fromId: "bob", state: .queued, team: hash))))
+        #expect(model.outgoing["bob"]?.state == .queued)
+        model.handle(.received(.ack(AckPayload(pingId: sent.id, fromId: "bob", state: .seen, team: hash))))
+        #expect(model.outgoing["bob"]?.state == .seen)
+        // A late "queued" never downgrades "seen".
+        model.handle(.received(.ack(AckPayload(pingId: sent.id, fromId: "bob", state: .queued, team: hash))))
+        #expect(model.outgoing["bob"]?.state == .seen)
+    }
+
+    @Test func sendFailureIsShown() async {
+        transport.failSends = true
+        await model.send(emoji: "👋", to: Peer(id: "bob", name: "Bob", status: .available)).value
+        guard case .failed? = model.outgoing["bob"]?.state else {
+            Issue.record("expected failed state")
+            return
+        }
+    }
+
+    @Test func emojiParsingAndSanitizing() {
+        #expect(AppModel.parseEmojis("👋 ☕️👋🍕") == ["👋", "☕️", "🍕"])
+        #expect(AppModel.parseEmojis("   ") == AppModel.parseEmojis(AppModel.defaultQuickEmojis))
+        #expect(AppModel.sanitize(emoji: "  ") == "👋")
+        #expect(AppModel.sanitize(emoji: "👨‍👩‍👧‍👦") == "👨‍👩‍👧‍👦")
+        #expect(AppModel.sanitize(emoji: String(repeating: "a", count: 100)).count == 4)
+    }
+}

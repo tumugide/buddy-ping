@@ -1,0 +1,73 @@
+name: PingApp
+options:
+  bundleIdPrefix: dev.ping
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  PingApp:
+    type: application
+    platform: macOS
+    sources:
+      - path: PingApp
+    info:
+      path: PingApp/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Ping
+        CFBundleName: Ping
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: ""
+        NSLocalNetworkUsageDescription: Ping finds teammates on your local network so you can send them pings.
+        NSBonjourServices:
+          - _pingapp._tcp
+        NSFocusStatusUsageDescription: Ping checks whether a Focus is on so incoming pings stay silent and teammates know you're focusing.
+    entitlements:
+      path: PingApp/Resources/PingApp.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ping.PingApp
+        PRODUCT_NAME: Ping
+        INFOPLIST_KEY_LSUIElement: YES
+
+  PingAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: PingAppTests
+    dependencies:
+      - target: PingApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ping.PingAppTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Ping.app/Contents/MacOS/Ping"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  PingApp:
+    build:
+      targets:
+        PingApp: all
+        PingAppTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PingAppTests

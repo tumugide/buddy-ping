@@ -1,0 +1,525 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0695A61862168A84B98C72BA /* IncomingPingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3685486C80A92D7F35FA20C9 /* IncomingPingPanel.swift */; };
+		0BD7E8732DB319EAB6F4434C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B034B27DCDC6F99AFCFBE9B4 /* AppModel.swift */; };
+		0F88AF14FC3C13A55F708F4F /* BonjourTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2456F3C5C1C4FAE3058DF1C /* BonjourTransport.swift */; };
+		0FCD92602CEFF2B045A1BA88 /* Peer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B7BA472672FD420490F2C4 /* Peer.swift */; };
+		1CC52369F3ADDB83765F7145 /* PeerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E677B3AD744574838C89F616 /* PeerRow.swift */; };
+		1EE6A944297E23B7CC02AF52 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 409C9B60C543000F24B5F18B /* Identity.swift */; };
+		22ADFAE7757F22EE5E1BD63C /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66D2276A7BD5BC7D839C8C5 /* MenuContentView.swift */; };
+		4CA3AFAA6BA7A91E850A6FC0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B616FCFED00F2AE0F6FEF3 /* SettingsView.swift */; };
+		528CB9425229FAD9FC9BB286 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C69502F37FA1F9D593E3BA /* InboxView.swift */; };
+		7250A345E0E85729098A1012 /* WireMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5480558FBB8A9B54D671C83E /* WireMessageTests.swift */; };
+		7A05DBC68FD94C102F07A903 /* FocusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28C93114CDFD0B48FA6860D /* FocusMonitor.swift */; };
+		989BE6605863D7402013A95E /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956BEDB7DBD022145C638520 /* Ringer.swift */; };
+		9C0E22F92EC38B9C91B0D5F0 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3205FC2EA1A87F9D64F619 /* AppModelTests.swift */; };
+		A677CB32D9BA1825D9A859B1 /* PingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04588EA300A849518B593399 /* PingApp.swift */; };
+		A961F928CF026BAE03F2B8C1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E76792CD736135C021A82E /* OnboardingView.swift */; };
+		B02CD99CC33BC6D9E866E2F3 /* WireMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C43E316C7B3B98DDC23893E /* WireMessage.swift */; };
+		CDADEB2C69EC87911E7FBA18 /* PeerTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE933CED9FA801626687F19E /* PeerTransport.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		83E04F30D7F32511661EB58F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E12FA0FFA7BF4451AC92CF6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA8C16171B698B9F63D545A4;
+			remoteInfo = PingApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		04588EA300A849518B593399 /* PingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PingApp.swift; sourceTree = "<group>"; };
+		19C69502F37FA1F9D593E3BA /* InboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxView.swift; sourceTree = "<group>"; };
+		3685486C80A92D7F35FA20C9 /* IncomingPingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingPingPanel.swift; sourceTree = "<group>"; };
+		3F3205FC2EA1A87F9D64F619 /* AppModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModelTests.swift; sourceTree = "<group>"; };
+		409C9B60C543000F24B5F18B /* Identity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Identity.swift; sourceTree = "<group>"; };
+		43E76792CD736135C021A82E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		5480558FBB8A9B54D671C83E /* WireMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireMessageTests.swift; sourceTree = "<group>"; };
+		5AB73B3347E1E297264919B6 /* PingAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PingAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7DE71B2E619513A00F3FE46E /* PingApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PingApp.entitlements; sourceTree = "<group>"; };
+		956BEDB7DBD022145C638520 /* Ringer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ringer.swift; sourceTree = "<group>"; };
+		9C43E316C7B3B98DDC23893E /* WireMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireMessage.swift; sourceTree = "<group>"; };
+		B034B27DCDC6F99AFCFBE9B4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C28C93114CDFD0B48FA6860D /* FocusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusMonitor.swift; sourceTree = "<group>"; };
+		C69B72DECD9CEF2D3D6BD540 /* PingApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PingApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2456F3C5C1C4FAE3058DF1C /* BonjourTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourTransport.swift; sourceTree = "<group>"; };
+		D66D2276A7BD5BC7D839C8C5 /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
+		DE933CED9FA801626687F19E /* PeerTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerTransport.swift; sourceTree = "<group>"; };
+		E3B7BA472672FD420490F2C4 /* Peer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Peer.swift; sourceTree = "<group>"; };
+		E677B3AD744574838C89F616 /* PeerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRow.swift; sourceTree = "<group>"; };
+		EEDABAD2B3C30B379881ED7F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F0B616FCFED00F2AE0F6FEF3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		048B4EF009726E8F40170196 /* PingApp */ = {
+			isa = PBXGroup;
+			children = (
+				66D21442412A08F2DCB82A9D /* Alerts */,
+				48346CC14E3D1C5D20F72073 /* App */,
+				C2CCE78349D70887160F9C6C /* Focus */,
+				D6E0EB5195D5F9015A1ABD48 /* Model */,
+				5C4A70B99A20D285B1A45ADC /* Networking */,
+				1D60FD27A731C3DB12C1A134 /* Resources */,
+				AF0C7C3C602F7987C9E62AE9 /* Views */,
+			);
+			path = PingApp;
+			sourceTree = "<group>";
+		};
+		1D60FD27A731C3DB12C1A134 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EEDABAD2B3C30B379881ED7F /* Info.plist */,
+				7DE71B2E619513A00F3FE46E /* PingApp.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2CCD21AC82C6CEF02BD9FCD8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C69B72DECD9CEF2D3D6BD540 /* PingApp.app */,
+				5AB73B3347E1E297264919B6 /* PingAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		48346CC14E3D1C5D20F72073 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B034B27DCDC6F99AFCFBE9B4 /* AppModel.swift */,
+				04588EA300A849518B593399 /* PingApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5C4A70B99A20D285B1A45ADC /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				D2456F3C5C1C4FAE3058DF1C /* BonjourTransport.swift */,
+				DE933CED9FA801626687F19E /* PeerTransport.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		62D4B9B16D22C88B77D891A0 /* PingAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				3F3205FC2EA1A87F9D64F619 /* AppModelTests.swift */,
+				5480558FBB8A9B54D671C83E /* WireMessageTests.swift */,
+			);
+			path = PingAppTests;
+			sourceTree = "<group>";
+		};
+		66D21442412A08F2DCB82A9D /* Alerts */ = {
+			isa = PBXGroup;
+			children = (
+				3685486C80A92D7F35FA20C9 /* IncomingPingPanel.swift */,
+				956BEDB7DBD022145C638520 /* Ringer.swift */,
+			);
+			path = Alerts;
+			sourceTree = "<group>";
+		};
+		AF0C7C3C602F7987C9E62AE9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				19C69502F37FA1F9D593E3BA /* InboxView.swift */,
+				D66D2276A7BD5BC7D839C8C5 /* MenuContentView.swift */,
+				43E76792CD736135C021A82E /* OnboardingView.swift */,
+				E677B3AD744574838C89F616 /* PeerRow.swift */,
+				F0B616FCFED00F2AE0F6FEF3 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C2CCE78349D70887160F9C6C /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				C28C93114CDFD0B48FA6860D /* FocusMonitor.swift */,
+			);
+			path = Focus;
+			sourceTree = "<group>";
+		};
+		CCC502929F146CC7932DABC3 = {
+			isa = PBXGroup;
+			children = (
+				048B4EF009726E8F40170196 /* PingApp */,
+				62D4B9B16D22C88B77D891A0 /* PingAppTests */,
+				2CCD21AC82C6CEF02BD9FCD8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D6E0EB5195D5F9015A1ABD48 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				409C9B60C543000F24B5F18B /* Identity.swift */,
+				E3B7BA472672FD420490F2C4 /* Peer.swift */,
+				9C43E316C7B3B98DDC23893E /* WireMessage.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A05EED5D9CD85705FA69619 /* PingAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4156A92D51839FBE4D25373 /* Build configuration list for PBXNativeTarget "PingAppTests" */;
+			buildPhases = (
+				1F8771BE06153B190FF4E35B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				99D3AB44A4BB7A1BD9F7A224 /* PBXTargetDependency */,
+			);
+			name = PingAppTests;
+			packageProductDependencies = (
+			);
+			productName = PingAppTests;
+			productReference = 5AB73B3347E1E297264919B6 /* PingAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BA8C16171B698B9F63D545A4 /* PingApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 702BCECD63521C90D01118A0 /* Build configuration list for PBXNativeTarget "PingApp" */;
+			buildPhases = (
+				BFF303FD177FEF13FA67DD8D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PingApp;
+			packageProductDependencies = (
+			);
+			productName = PingApp;
+			productReference = C69B72DECD9CEF2D3D6BD540 /* PingApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9E12FA0FFA7BF4451AC92CF6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5A05EED5D9CD85705FA69619 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					BA8C16171B698B9F63D545A4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 140B7633CEE8A473A824E95B /* Build configuration list for PBXProject "PingApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CCC502929F146CC7932DABC3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2CCD21AC82C6CEF02BD9FCD8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BA8C16171B698B9F63D545A4 /* PingApp */,
+				5A05EED5D9CD85705FA69619 /* PingAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1F8771BE06153B190FF4E35B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C0E22F92EC38B9C91B0D5F0 /* AppModelTests.swift in Sources */,
+				7250A345E0E85729098A1012 /* WireMessageTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BFF303FD177FEF13FA67DD8D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BD7E8732DB319EAB6F4434C /* AppModel.swift in Sources */,
+				0F88AF14FC3C13A55F708F4F /* BonjourTransport.swift in Sources */,
+				7A05DBC68FD94C102F07A903 /* FocusMonitor.swift in Sources */,
+				1EE6A944297E23B7CC02AF52 /* Identity.swift in Sources */,
+				528CB9425229FAD9FC9BB286 /* InboxView.swift in Sources */,
+				0695A61862168A84B98C72BA /* IncomingPingPanel.swift in Sources */,
+				22ADFAE7757F22EE5E1BD63C /* MenuContentView.swift in Sources */,
+				A961F928CF026BAE03F2B8C1 /* OnboardingView.swift in Sources */,
+				0FCD92602CEFF2B045A1BA88 /* Peer.swift in Sources */,
+				1CC52369F3ADDB83765F7145 /* PeerRow.swift in Sources */,
+				CDADEB2C69EC87911E7FBA18 /* PeerTransport.swift in Sources */,
+				A677CB32D9BA1825D9A859B1 /* PingApp.swift in Sources */,
+				989BE6605863D7402013A95E /* Ringer.swift in Sources */,
+				4CA3AFAA6BA7A91E850A6FC0 /* SettingsView.swift in Sources */,
+				B02CD99CC33BC6D9E866E2F3 /* WireMessage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		99D3AB44A4BB7A1BD9F7A224 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA8C16171B698B9F63D545A4 /* PingApp */;
+			targetProxy = 83E04F30D7F32511661EB58F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		18F1E5611BA276C3EFCD4FFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PingApp/Resources/PingApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = PingApp/Resources/Info.plist;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ping.PingApp;
+				PRODUCT_NAME = Ping;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		41CB2F0062EDBD601818F454 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		75E6087548324510330CE624 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PingApp/Resources/PingApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = PingApp/Resources/Info.plist;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ping.PingApp;
+				PRODUCT_NAME = Ping;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		B7F42238B56C23CE59DC801A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ping.PingAppTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ping.app/Contents/MacOS/Ping";
+			};
+			name = Release;
+		};
+		DBD92FDD8E7E4162F627597B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		F4D07530B68D36DEB2EF4E27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ping.PingAppTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ping.app/Contents/MacOS/Ping";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		140B7633CEE8A473A824E95B /* Build configuration list for PBXProject "PingApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41CB2F0062EDBD601818F454 /* Debug */,
+				DBD92FDD8E7E4162F627597B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		702BCECD63521C90D01118A0 /* Build configuration list for PBXNativeTarget "PingApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18F1E5611BA276C3EFCD4FFB /* Debug */,
+				75E6087548324510330CE624 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D4156A92D51839FBE4D25373 /* Build configuration list for PBXNativeTarget "PingAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4D07530B68D36DEB2EF4E27 /* Debug */,
+				B7F42238B56C23CE59DC801A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9E12FA0FFA7BF4451AC92CF6 /* Project object */;
+}
