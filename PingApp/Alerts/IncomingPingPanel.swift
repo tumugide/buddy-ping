@@ -64,8 +64,11 @@ struct IncomingPingView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            ForEach(model.ringing.suffix(maxVisible).reversed()) { ping in
-                PingCard(ping: ping)
+            let visible = Array(model.ringing.suffix(maxVisible).reversed())
+            // Only the newest GIFs play, so a burst of them can't push the card off screen.
+            let playing = visible.filter { $0.gif != nil }.prefix(2).map(\.id)
+            ForEach(visible) { ping in
+                PingCard(ping: ping, showsGIF: playing.contains(ping.id))
                     .contentShape(Rectangle())
                     .onTapGesture { model.acknowledge(ping) }
                     .help("Click to dismiss")
@@ -103,9 +106,22 @@ struct IncomingPingView: View {
 
 private struct PingCard: View {
     let ping: Ping
+    let showsGIF: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        VStack(spacing: 8) {
+            header
+            if showsGIF, let gif = ping.gif {
+                GIFView(data: gif, maxWidth: 288, maxHeight: 160)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(ping.fromName) pinged you with \(ping.gif == nil ? ping.emoji : "a GIF")")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private var header: some View {
         HStack(spacing: 14) {
             emoji
             VStack(alignment: .leading, spacing: 2) {
@@ -119,9 +135,6 @@ private struct PingCard: View {
             }
             Spacer(minLength: 0)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(ping.fromName) pinged you with \(ping.emoji)")
-        .accessibilityAddTraits(.isButton)
     }
 
     @ViewBuilder private var emoji: some View {

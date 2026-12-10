@@ -9,6 +9,7 @@ struct PingApp: App {
         MenuBarExtra {
             MenuContentView()
                 .environment(AppModel.shared)
+                .environment(GIFLibrary.shared)
         } label: {
             MenuBarLabel(model: AppModel.shared)
         }

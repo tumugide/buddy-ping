@@ -31,8 +31,26 @@ struct PeerRow: View {
                         .help("Ping \(peer.name) with \(emoji)")
                         .accessibilityLabel("Ping \(peer.name) with \(emoji)")
                 }
+                Spacer(minLength: 4)
+                gifButton
+            }
+            if model.gifPickerPeerId == peer.id, peer.acceptsGIFs {
+                GIFPickerView(peer: peer)
             }
         }
+    }
+
+    private var gifButton: some View {
+        let isOpen = model.gifPickerPeerId == peer.id && peer.acceptsGIFs
+        return Button("GIF") { model.gifPickerPeerId = isOpen ? nil : peer.id }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .tint(isOpen ? .accentColor : nil)
+            .disabled(!peer.acceptsGIFs)
+            .help(peer.acceptsGIFs
+                ? "Ping \(peer.name) with a GIF"
+                : "\(peer.name) needs a newer version of Ping to receive GIFs")
+            .accessibilityLabel("Ping \(peer.name) with a GIF")
     }
 }
 
@@ -73,7 +91,7 @@ private struct EmojiButtonBody: View {
     var body: some View {
         configuration.label
             .font(.system(size: 20))
-            .frame(width: 36, height: 32)
+            .frame(width: 32, height: 32)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(Color.primary.opacity(configuration.isPressed ? 0.16 : hovering ? 0.08 : 0)))

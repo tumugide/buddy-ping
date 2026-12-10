@@ -181,6 +181,39 @@ final class FakeTransport: PeerTransport, @unchecked Sendable {
         }
     }
 
+    @Test func sendingAGIFPutsItInThePing() async {
+        await model.send(gif: tinyGIF, to: Peer(id: "bob", name: "Bob", status: .available, acceptsGIFs: true)).value
+        guard case .ping(let sent)? = transport.sent.last?.message else {
+            Issue.record("expected a ping to be sent")
+            return
+        }
+        #expect(sent.gif == tinyGIF)
+        #expect(sent.emoji == AppModel.gifEmoji)
+        #expect(model.outgoing["bob"]?.state == .delivered)
+    }
+
+    @Test func receivedGIFIsKeptAndInvalidDataIsDropped() {
+        var good = incoming(from: "bob")
+        good.gif = tinyGIF
+        var bad = incoming(from: "carol")
+        bad.gif = Data("not a gif".utf8)
+        model.handle(.received(.ping(good)))
+        model.handle(.received(.ping(bad)))
+        #expect(model.ringing.map(\.gif) == [tinyGIF, nil])
+    }
+
+    @Test func onlyTheNewestQueuedGIFsAreKept() {
+        model.manualDND = true
+        for _ in 0..<(AppModel.maxQueuedGIFs + 2) {
+            var payload = incoming()
+            payload.gif = tinyGIF
+            model.handle(.received(.ping(payload)))
+        }
+        #expect(model.inbox.count == AppModel.maxQueuedGIFs + 2)
+        #expect(model.inbox.prefix(2).allSatisfy { $0.gif == nil })
+        #expect(model.inbox.dropFirst(2).allSatisfy { $0.gif == tinyGIF })
+    }
+
     @Test func emojiParsingAndSanitizing() {
         #expect(AppModel.parseEmojis("👋 ☕️👋🍕") == ["👋", "☕️", "🍕"])
         #expect(AppModel.parseEmojis("   ") == AppModel.parseEmojis(AppModel.defaultQuickEmojis))

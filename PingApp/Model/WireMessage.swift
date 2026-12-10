@@ -7,6 +7,8 @@ struct PingPayload: Codable, Sendable, Equatable {
     let emoji: String
     let sentAt: Date
     let team: String
+    /// An optional animated GIF. Apps without GIF support ignore it and show `emoji`.
+    var gif: Data? = nil
 }
 
 enum AckState: String, Codable, Sendable {
@@ -63,6 +65,9 @@ enum WireMessage: Codable, Sendable, Equatable {
 
 enum WireCodec {
     static let newline: UInt8 = 0x0A
+    /// The longest line a receiver accepts: a maximum-size GIF as base64 (with "/" escaped
+    /// in the worst case) plus the rest of the ping.
+    static let maxLineBytes = GIF.maxBytes * 8 / 3 + 64 * 1024
 
     /// JSON plus a trailing newline. JSONEncoder escapes newlines inside strings, so the
     /// only raw newline is the terminator.
@@ -86,12 +91,18 @@ struct LineBuffer: Sendable {
     private(set) var pending = Data()
 
     mutating func append(_ chunk: Data) -> [Data] {
+        // Only the new chunk can hold a newline we haven't seen. Rescanning everything
+        // would be quadratic for large messages.
+        var searchStart = pending.count
         pending.append(chunk)
         var lines: [Data] = []
-        while let index = pending.firstIndex(of: WireCodec.newline) {
+        while let index = pending[pending.index(pending.startIndex, offsetBy: searchStart)...]
+            .firstIndex(of: WireCodec.newline)
+        {
             let line = Data(pending[pending.startIndex..<index])
             if !line.isEmpty { lines.append(line) }
             pending = Data(pending[pending.index(after: index)...])
+            searchStart = 0
         }
         return lines
     }

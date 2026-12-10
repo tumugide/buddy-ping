@@ -10,6 +10,8 @@ struct Peer: Identifiable, Hashable, Sendable {
     let id: String
     var name: String
     var status: PeerStatus
+    /// Older versions of Ping drop large messages, so GIFs are only offered when advertised.
+    var acceptsGIFs = false
 }
 
 /// A ping someone sent us.
@@ -20,6 +22,7 @@ struct Ping: Identifiable, Hashable, Sendable {
     let emoji: String
     let sentAt: Date
     let receivedAt: Date
+    var gif: Data? = nil
 }
 
 /// The last ping we sent to a given teammate, and how far it got.

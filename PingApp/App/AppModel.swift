@@ -17,6 +17,10 @@ final class AppModel {
         ringer: Ringer())
 
     static let defaultQuickEmojis = "👋☕️🍕👀🚨✅"
+    /// Stands in for a GIF in the menu bar, the send status and on older apps.
+    static let gifEmoji = "🎞️"
+    /// Queued GIFs are held in memory, so only the newest few keep theirs.
+    static let maxQueuedGIFs = 20
 
     private enum Keys {
         static let id = "identity.id"
@@ -58,6 +62,9 @@ final class AppModel {
     private(set) var focusAvailability: FocusAvailability = .unknown
     private(set) var transportState: TransportState = .idle
     var showingSettings = false
+    /// The teammate whose GIF picker is open. Kept here so it survives the menu closing
+    /// while a file is being chosen.
+    var gifPickerPeerId: String?
 
     var identity: Identity { Identity(id: id, name: name, teamCode: teamCode) }
     var isFocused: Bool { manualDND || systemFocused }
@@ -160,9 +167,18 @@ final class AppModel {
 
     @discardableResult
     func send(emoji: String, to peer: Peer) -> Task<Void, Never> {
+        send(emoji: Self.sanitize(emoji: emoji), gif: nil, to: peer)
+    }
+
+    @discardableResult
+    func send(gif: Data, to peer: Peer) -> Task<Void, Never> {
+        send(emoji: Self.gifEmoji, gif: gif, to: peer)
+    }
+
+    private func send(emoji: String, gif: Data?, to peer: Peer) -> Task<Void, Never> {
         let payload = PingPayload(
-            id: UUID(), fromId: id, fromName: name, emoji: Self.sanitize(emoji: emoji),
-            sentAt: .now, team: identity.teamHash)
+            id: UUID(), fromId: id, fromName: name, emoji: emoji,
+            sentAt: .now, team: identity.teamHash, gif: gif)
         outgoing[peer.id] = OutgoingPing(
             id: payload.id, emoji: payload.emoji, state: .sending, sentAt: payload.sentAt)
         return track { [weak self, transport] in
@@ -247,10 +263,12 @@ final class AppModel {
             fromName: String(payload.fromName.prefix(64)),
             emoji: Self.sanitize(emoji: payload.emoji),
             sentAt: payload.sentAt,
-            receivedAt: .now)
+            receivedAt: .now,
+            gif: payload.gif.flatMap { GIF.problem(with: $0) == nil ? $0 : nil })
 
         if isFocused {
             inbox.append(ping)
+            trimQueuedGIFs()
             sendAck(for: ping, state: .queued)
         } else {
             ringing.append(ping)
@@ -288,12 +306,20 @@ final class AppModel {
         if isFocused, !ringing.isEmpty {
             // Focus started mid-ring: go quiet and keep the pings for later.
             inbox.append(contentsOf: ringing)
+            trimQueuedGIFs()
             ringing.removeAll()
             ringer.stop()
             presenter?.setVisible(false)
         }
         if transportStarted {
             transport.update(identity: identity, status: status)
+        }
+    }
+
+    private func trimQueuedGIFs() {
+        let withGIF = inbox.indices.filter { inbox[$0].gif != nil }
+        for index in withGIF.dropLast(Self.maxQueuedGIFs) {
+            inbox[index].gif = nil
         }
     }
 

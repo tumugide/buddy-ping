@@ -19,7 +19,12 @@ struct InboxView: View {
             }
             ForEach(model.inbox.reversed()) { ping in
                 HStack(spacing: 10) {
-                    Text(ping.emoji).font(.system(size: 22))
+                    if let gif = ping.gif {
+                        GIFView(data: gif, maxWidth: 64, maxHeight: 48)
+                            .accessibilityLabel("GIF")
+                    } else {
+                        Text(ping.emoji).font(.system(size: 22))
+                    }
                     VStack(alignment: .leading, spacing: 1) {
                         Text(ping.fromName).lineLimit(1)
                         Text("\(ping.receivedAt, style: .relative) ago")

@@ -100,7 +100,9 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
                     }
                 }
                 connection.start(queue: self.queue)
-                self.queue.asyncAfter(deadline: .now() + 8) {
+                // GIFs are megabytes, so give them longer on slow Wi-Fi.
+                let timeout: TimeInterval = data.count > 64 * 1024 ? 30 : 8
+                self.queue.asyncAfter(deadline: .now() + timeout) {
                     if once.resume(throwing: TransportError.timeout) { connection.cancel() }
                 }
             }
@@ -123,6 +125,7 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
         txt["name"] = String(identity.name.prefix(60))
         txt["team"] = identity.teamHash
         txt["status"] = status.rawValue
+        txt["gif"] = "1"
         return NWListener.Service(name: identity.id, type: Self.serviceType, txtRecord: txt)
     }
 
@@ -174,7 +177,7 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
         connection.start(queue: queue)
         receive(on: connection, buffer: LineBuffer())
         // Senders close right after writing; this only reaps misbehaving connections.
-        queue.asyncAfter(deadline: .now() + 15) { connection.cancel() }
+        queue.asyncAfter(deadline: .now() + 45) { connection.cancel() }
     }
 
     private func receive(on connection: NWConnection, buffer: LineBuffer) {
@@ -189,7 +192,7 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
                     }
                 }
             }
-            if isComplete || error != nil || buffer.pending.count > 64 * 1024 {
+            if isComplete || error != nil || buffer.pending.count > WireCodec.maxLineBytes {
                 connection.cancel()
             } else {
                 self.receive(on: connection, buffer: buffer)
@@ -240,7 +243,8 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
             peers[id] = Peer(
                 id: id,
                 name: txt["name"] ?? "Unknown",
-                status: PeerStatus(rawValue: txt["status"] ?? "") ?? .available)
+                status: PeerStatus(rawValue: txt["status"] ?? "") ?? .available,
+                acceptsGIFs: txt["gif"] == "1")
         }
         self.endpoints = endpoints
         let sorted = peers.values.sorted {

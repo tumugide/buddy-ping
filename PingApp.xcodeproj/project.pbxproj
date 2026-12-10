@@ -15,15 +15,20 @@
 		1EE6A944297E23B7CC02AF52 /* Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 409C9B60C543000F24B5F18B /* Identity.swift */; };
 		22ADFAE7757F22EE5E1BD63C /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66D2276A7BD5BC7D839C8C5 /* MenuContentView.swift */; };
 		4CA3AFAA6BA7A91E850A6FC0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B616FCFED00F2AE0F6FEF3 /* SettingsView.swift */; };
+		4F92ACB51532F85819D5BC32 /* GIFLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6358BE2D44146A42E86E7D98 /* GIFLibrary.swift */; };
 		528CB9425229FAD9FC9BB286 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C69502F37FA1F9D593E3BA /* InboxView.swift */; };
+		5C7392CD1C932D79794B7664 /* GIFTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB19F4BF06A1A4A0CA2F2DE6 /* GIFTests.swift */; };
 		7250A345E0E85729098A1012 /* WireMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5480558FBB8A9B54D671C83E /* WireMessageTests.swift */; };
 		7A05DBC68FD94C102F07A903 /* FocusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28C93114CDFD0B48FA6860D /* FocusMonitor.swift */; };
+		8EB634AF42DB0E2899BEAA54 /* GIFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B32B55F585FBD0A31C1D962 /* GIFView.swift */; };
 		989BE6605863D7402013A95E /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956BEDB7DBD022145C638520 /* Ringer.swift */; };
 		9C0E22F92EC38B9C91B0D5F0 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F3205FC2EA1A87F9D64F619 /* AppModelTests.swift */; };
 		A677CB32D9BA1825D9A859B1 /* PingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04588EA300A849518B593399 /* PingApp.swift */; };
 		A961F928CF026BAE03F2B8C1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E76792CD736135C021A82E /* OnboardingView.swift */; };
 		B02CD99CC33BC6D9E866E2F3 /* WireMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C43E316C7B3B98DDC23893E /* WireMessage.swift */; };
 		CDADEB2C69EC87911E7FBA18 /* PeerTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE933CED9FA801626687F19E /* PeerTransport.swift */; };
+		FA5F0934E0A09EA8DEBFB359 /* GIFPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 006049AF5DE6AC22DA3DC36F /* GIFPickerView.swift */; };
+		FF922CF71233A3DB326784E8 /* GIF.swift in Sources */ = {isa = PBXBuildFile; fileRef = D782372EEDDE118E13DBEB28 /* GIF.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +42,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		006049AF5DE6AC22DA3DC36F /* GIFPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFPickerView.swift; sourceTree = "<group>"; };
 		04588EA300A849518B593399 /* PingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PingApp.swift; sourceTree = "<group>"; };
 		19C69502F37FA1F9D593E3BA /* InboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxView.swift; sourceTree = "<group>"; };
 		3685486C80A92D7F35FA20C9 /* IncomingPingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingPingPanel.swift; sourceTree = "<group>"; };
@@ -45,14 +51,18 @@
 		43E76792CD736135C021A82E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		5480558FBB8A9B54D671C83E /* WireMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireMessageTests.swift; sourceTree = "<group>"; };
 		5AB73B3347E1E297264919B6 /* PingAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PingAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6358BE2D44146A42E86E7D98 /* GIFLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFLibrary.swift; sourceTree = "<group>"; };
 		7DE71B2E619513A00F3FE46E /* PingApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PingApp.entitlements; sourceTree = "<group>"; };
 		956BEDB7DBD022145C638520 /* Ringer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ringer.swift; sourceTree = "<group>"; };
+		9B32B55F585FBD0A31C1D962 /* GIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFView.swift; sourceTree = "<group>"; };
 		9C43E316C7B3B98DDC23893E /* WireMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireMessage.swift; sourceTree = "<group>"; };
 		B034B27DCDC6F99AFCFBE9B4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		BB19F4BF06A1A4A0CA2F2DE6 /* GIFTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFTests.swift; sourceTree = "<group>"; };
 		C28C93114CDFD0B48FA6860D /* FocusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusMonitor.swift; sourceTree = "<group>"; };
 		C69B72DECD9CEF2D3D6BD540 /* PingApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PingApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2456F3C5C1C4FAE3058DF1C /* BonjourTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourTransport.swift; sourceTree = "<group>"; };
 		D66D2276A7BD5BC7D839C8C5 /* MenuContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContentView.swift; sourceTree = "<group>"; };
+		D782372EEDDE118E13DBEB28 /* GIF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIF.swift; sourceTree = "<group>"; };
 		DE933CED9FA801626687F19E /* PeerTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerTransport.swift; sourceTree = "<group>"; };
 		E3B7BA472672FD420490F2C4 /* Peer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Peer.swift; sourceTree = "<group>"; };
 		E677B3AD744574838C89F616 /* PeerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRow.swift; sourceTree = "<group>"; };
@@ -115,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				3F3205FC2EA1A87F9D64F619 /* AppModelTests.swift */,
+				BB19F4BF06A1A4A0CA2F2DE6 /* GIFTests.swift */,
 				5480558FBB8A9B54D671C83E /* WireMessageTests.swift */,
 			);
 			path = PingAppTests;
@@ -132,6 +143,8 @@
 		AF0C7C3C602F7987C9E62AE9 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				006049AF5DE6AC22DA3DC36F /* GIFPickerView.swift */,
+				9B32B55F585FBD0A31C1D962 /* GIFView.swift */,
 				19C69502F37FA1F9D593E3BA /* InboxView.swift */,
 				D66D2276A7BD5BC7D839C8C5 /* MenuContentView.swift */,
 				43E76792CD736135C021A82E /* OnboardingView.swift */,
@@ -161,6 +174,8 @@
 		D6E0EB5195D5F9015A1ABD48 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				D782372EEDDE118E13DBEB28 /* GIF.swift */,
+				6358BE2D44146A42E86E7D98 /* GIFLibrary.swift */,
 				409C9B60C543000F24B5F18B /* Identity.swift */,
 				E3B7BA472672FD420490F2C4 /* Peer.swift */,
 				9C43E316C7B3B98DDC23893E /* WireMessage.swift */,
@@ -251,6 +266,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9C0E22F92EC38B9C91B0D5F0 /* AppModelTests.swift in Sources */,
+				5C7392CD1C932D79794B7664 /* GIFTests.swift in Sources */,
 				7250A345E0E85729098A1012 /* WireMessageTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -262,6 +278,10 @@
 				0BD7E8732DB319EAB6F4434C /* AppModel.swift in Sources */,
 				0F88AF14FC3C13A55F708F4F /* BonjourTransport.swift in Sources */,
 				7A05DBC68FD94C102F07A903 /* FocusMonitor.swift in Sources */,
+				FF922CF71233A3DB326784E8 /* GIF.swift in Sources */,
+				4F92ACB51532F85819D5BC32 /* GIFLibrary.swift in Sources */,
+				FA5F0934E0A09EA8DEBFB359 /* GIFPickerView.swift in Sources */,
+				8EB634AF42DB0E2899BEAA54 /* GIFView.swift in Sources */,
 				1EE6A944297E23B7CC02AF52 /* Identity.swift in Sources */,
 				528CB9425229FAD9FC9BB286 /* InboxView.swift in Sources */,
 				0695A61862168A84B98C72BA /* IncomingPingPanel.swift in Sources */,
