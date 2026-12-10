@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(AppUpdater.self) private var updater
     @State private var name = ""
     @State private var teamCode = ""
     @State private var emojis = ""
@@ -48,6 +49,14 @@ struct SettingsView: View {
                 }
             }
 
+            section("GIF search") {
+                TextField(Klipy.bundledKey.isEmpty ? "KLIPY app key" : "Using the built-in key",
+                          text: $model.klipyKeyOverride)
+                    .textFieldStyle(.roundedBorder)
+                Link("Get a free key from KLIPY", destination: URL(string: "https://partner.klipy.com/")!)
+                    .font(.caption)
+            }
+
             section("Focus") {
                 Text(model.focusAvailability.description)
                     .font(.caption)
@@ -55,6 +64,22 @@ struct SettingsView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if model.focusAvailability == .unknown {
                     Button("Allow Focus detection") { model.requestFocusAccess() }
+                }
+            }
+
+            section("Updates") {
+                if updater.isEnabled {
+                    @Bindable var updater = updater
+                    Toggle("Check automatically", isOn: $updater.automaticallyChecks)
+                    HStack {
+                        Text("Version \(updater.currentVersion)")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Check for Updates…") { updater.checkForUpdates() }
+                    }
+                } else {
+                    Text("This build doesn't update itself.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
             }
 

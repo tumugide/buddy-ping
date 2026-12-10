@@ -66,7 +66,7 @@ struct IncomingPingView: View {
         VStack(spacing: 12) {
             let visible = Array(model.ringing.suffix(maxVisible).reversed())
             // Only the newest GIFs play, so a burst of them can't push the card off screen.
-            let playing = visible.filter { $0.gif != nil }.prefix(2).map(\.id)
+            let playing = visible.filter { $0.gif != nil || $0.gifURL != nil }.prefix(2).map(\.id)
             ForEach(visible) { ping in
                 PingCard(ping: ping, showsGIF: playing.contains(ping.id))
                     .contentShape(Rectangle())
@@ -114,10 +114,12 @@ private struct PingCard: View {
             header
             if showsGIF, let gif = ping.gif {
                 GIFView(data: gif, maxWidth: 288, maxHeight: 160)
+            } else if showsGIF, let url = ping.gifURL {
+                RemoteGIFView(url: url, width: 288, height: 160)
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(ping.fromName) pinged you with \(ping.gif == nil ? ping.emoji : "a GIF")")
+        .accessibilityLabel("\(ping.fromName) pinged you with \(ping.gif == nil && ping.gifURL == nil ? ping.emoji : "a GIF")")
         .accessibilityAddTraits(.isButton)
     }
 

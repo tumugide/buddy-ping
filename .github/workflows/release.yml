@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Every push to main becomes a new patch release. The version is the latest v* tag
+  # with the patch number bumped; with no tag yet, MARKETING_VERSION from project.yml.
+  release:
+    name: Build and release
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute version
+        run: |
+          set -euo pipefail
+          latest="$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n1)"
+          if [ -z "$latest" ]; then
+            next="$(awk '$1 == "MARKETING_VERSION:" { gsub(/"/, "", $2); print $2; exit }' project.yml)"
+          else
+            IFS='.' read -r major minor patch <<< "${latest#v}"
+            next="${major}.${minor}.$((patch + 1))"
+          fi
+          echo "Latest tag: ${latest:-<none>}  ->  next version: ${next}"
+          echo "APP_VERSION=${next}" >> "$GITHUB_ENV"
+          echo "PREVIOUS_TAG=${latest}" >> "$GITHUB_ENV"
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Test
+        run: |
+          xcodegen generate
+          xcodebuild -project PingApp.xcodeproj -scheme PingApp -derivedDataPath build/test test
+
+      # Commits since the previous release, for the GitHub release and the update window.
+      - name: Write release notes
+        run: |
+          set -euo pipefail
+          range="${PREVIOUS_TAG:+$PREVIOUS_TAG..}HEAD"
+          git log --no-merges --pretty='- %s' "$range" > "$RUNNER_TEMP/notes.md"
+          {
+            echo "<ul>"
+            git log --no-merges --pretty='%s' "$range" \
+              | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's|.*|<li>&</li>|'
+            echo "</ul>"
+          } > "$RUNNER_TEMP/notes.html"
+
+      - name: Build, sign and package
+        env:
+          SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
+          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          # Optional.
+          KLIPY_APP_KEY: ${{ secrets.KLIPY_APP_KEY }}
+          RELEASE_NOTES_HTML: ${{ runner.temp }}/notes.html
+        run: |
+          set -euo pipefail
+          for name in SIGNING_CERT_P12 SIGNING_CERT_PASSWORD SPARKLE_PRIVATE_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The $name secret is not set. See Releasing in the README."
+              exit 1
+            fi
+          done
+          scripts/release.sh "$APP_VERSION"
+
+      # appcast.xml is attached to every release, so the app's feed URL
+      # (releases/latest/download/appcast.xml) always names the newest one.
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v$APP_VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "Ping v$APP_VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            dist/Ping.dmg \
+            "dist/Ping-$APP_VERSION.zip" \
+            dist/appcast.xml

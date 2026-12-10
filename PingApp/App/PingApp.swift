@@ -10,6 +10,7 @@ struct PingApp: App {
             MenuContentView()
                 .environment(AppModel.shared)
                 .environment(GIFLibrary.shared)
+                .environment(AppUpdater.shared)
         } label: {
             MenuBarLabel(model: AppModel.shared)
         }
@@ -27,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.presenter = panel
         self.panel = panel
         model.start()
+        _ = AppUpdater.shared  // start checking at launch, not when the menu first opens
     }
 
     func applicationWillTerminate(_ notification: Notification) {

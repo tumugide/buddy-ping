@@ -22,6 +22,9 @@ struct InboxView: View {
                     if let gif = ping.gif {
                         GIFView(data: gif, maxWidth: 64, maxHeight: 48)
                             .accessibilityLabel("GIF")
+                    } else if let url = ping.gifURL {
+                        RemoteGIFView(url: url, width: 64, height: 48)
+                            .accessibilityLabel("GIF")
                     } else {
                         Text(ping.emoji).font(.system(size: 22))
                     }

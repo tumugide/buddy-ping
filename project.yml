@@ -5,8 +5,18 @@ options:
     macOS: "14.0"
   createIntermediateGroups: true
 
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: "2.10.0"
+
 settings:
   base:
+    # The GitHub repo releases are published to. Empty here, so local builds don't
+    # update themselves; scripts/release.sh fills it in.
+    PING_RELEASES_REPO: ""
+    # Optional KLIPY key for GIF search; users can also enter their own in Settings.
+    PING_KLIPY_KEY: ""
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
@@ -21,6 +31,8 @@ targets:
     platform: macOS
     sources:
       - path: PingApp
+    dependencies:
+      - package: Sparkle
     info:
       path: PingApp/Resources/Info.plist
       properties:
@@ -29,6 +41,18 @@ targets:
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: ""
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        PingReleasesRepo: $(PING_RELEASES_REPO)
+        PingKlipyKey: $(PING_KLIPY_KEY)
+        # Sparkle. Each release attaches its own appcast, and signs it and the archive.
+        SUFeedURL: https://github.com/$(PING_RELEASES_REPO)/releases/latest/download/appcast.xml
+        SUPublicEDKey: 4qDwOabOR4UUCeIRDCBCqBRSIwXbuZqjctinTfe7Djw=
+        SURequireSignedFeed: true
+        SUVerifyUpdateBeforeExtraction: true
+        SUEnableAutomaticChecks: true
+        # Needed to install updates from inside the sandbox.
+        SUEnableInstallerLauncherService: true
         NSLocalNetworkUsageDescription: Ping finds teammates on your local network so you can send them pings.
         NSBonjourServices:
           - _pingapp._tcp
@@ -40,6 +64,10 @@ targets:
         com.apple.security.network.client: true
         com.apple.security.network.server: true
         com.apple.security.files.user-selected.read-only: true
+        # Lets the sandboxed app talk to Sparkle's installer.
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.ping.PingApp

@@ -214,6 +214,27 @@ final class FakeTransport: PeerTransport, @unchecked Sendable {
         #expect(model.inbox.dropFirst(2).allSatisfy { $0.gif == tinyGIF })
     }
 
+    @Test func sendingASearchedGIFSendsOnlyItsLink() async {
+        let url = URL(string: "https://static.klipy.com/a.gif")!
+        await model.send(gifURL: url, to: Peer(id: "bob", name: "Bob", status: .available)).value
+        guard case .ping(let sent)? = transport.sent.last?.message else {
+            Issue.record("expected a ping to be sent")
+            return
+        }
+        #expect(sent.gifURL == url)
+        #expect(sent.gif == nil)
+    }
+
+    @Test func onlyKlipyLinksAreAccepted() {
+        var good = incoming(from: "bob")
+        good.gifURL = URL(string: "https://static.klipy.com/a.gif")
+        var bad = incoming(from: "carol")
+        bad.gifURL = URL(string: "https://example.com/a.gif")
+        model.handle(.received(.ping(good)))
+        model.handle(.received(.ping(bad)))
+        #expect(model.ringing.map(\.gifURL) == [good.gifURL, nil])
+    }
+
     @Test func emojiParsingAndSanitizing() {
         #expect(AppModel.parseEmojis("👋 ☕️👋🍕") == ["👋", "☕️", "🍕"])
         #expect(AppModel.parseEmojis("   ") == AppModel.parseEmojis(AppModel.defaultQuickEmojis))

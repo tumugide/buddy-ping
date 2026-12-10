@@ -9,6 +9,8 @@ struct PingPayload: Codable, Sendable, Equatable {
     let team: String
     /// An optional animated GIF. Apps without GIF support ignore it and show `emoji`.
     var gif: Data? = nil
+    /// A GIF found through search, fetched by the receiver from KLIPY.
+    var gifURL: URL? = nil
 }
 
 enum AckState: String, Codable, Sendable {

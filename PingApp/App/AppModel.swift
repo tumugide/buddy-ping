@@ -29,6 +29,8 @@ final class AppModel {
         static let sound = "settings.sound"
         static let quickEmojis = "settings.quickEmojis"
         static let manualDND = "settings.manualDND"
+        static let klipyKey = "settings.klipyKey"
+        static let klipyCustomerId = "klipy.customerId"
     }
 
     // MARK: Persisted settings
@@ -42,6 +44,16 @@ final class AppModel {
     var quickEmojiString: String {
         didSet { defaults.set(quickEmojiString, forKey: Keys.quickEmojis) }
     }
+    /// Your own KLIPY key. Empty uses the one built into the app, if any.
+    var klipyKeyOverride: String {
+        didSet { defaults.set(klipyKeyOverride, forKey: Keys.klipyKey) }
+    }
+    var klipyKey: String {
+        let own = klipyKeyOverride.trimmingCharacters(in: .whitespacesAndNewlines)
+        return own.isEmpty ? Klipy.bundledKey : own
+    }
+    /// Random, and unrelated to the id teammates see.
+    let klipyCustomerId: String
     var manualDND: Bool {
         didSet {
             guard manualDND != oldValue else { return }
@@ -108,6 +120,13 @@ final class AppModel {
         soundName = defaults.string(forKey: Keys.sound) ?? Ringer.defaultSound
         quickEmojiString = defaults.string(forKey: Keys.quickEmojis) ?? Self.defaultQuickEmojis
         manualDND = defaults.bool(forKey: Keys.manualDND)
+        klipyKeyOverride = defaults.string(forKey: Keys.klipyKey) ?? ""
+        if let existing = defaults.string(forKey: Keys.klipyCustomerId) {
+            klipyCustomerId = existing
+        } else {
+            klipyCustomerId = UUID().uuidString
+            defaults.set(klipyCustomerId, forKey: Keys.klipyCustomerId)
+        }
     }
 
     // MARK: Lifecycle
@@ -167,18 +186,23 @@ final class AppModel {
 
     @discardableResult
     func send(emoji: String, to peer: Peer) -> Task<Void, Never> {
-        send(emoji: Self.sanitize(emoji: emoji), gif: nil, to: peer)
+        deliver(emoji: Self.sanitize(emoji: emoji), to: peer)
     }
 
     @discardableResult
     func send(gif: Data, to peer: Peer) -> Task<Void, Never> {
-        send(emoji: Self.gifEmoji, gif: gif, to: peer)
+        deliver(emoji: Self.gifEmoji, gif: gif, to: peer)
     }
 
-    private func send(emoji: String, gif: Data?, to peer: Peer) -> Task<Void, Never> {
+    @discardableResult
+    func send(gifURL: URL, to peer: Peer) -> Task<Void, Never> {
+        deliver(emoji: Self.gifEmoji, gifURL: gifURL, to: peer)
+    }
+
+    private func deliver(emoji: String, gif: Data? = nil, gifURL: URL? = nil, to peer: Peer) -> Task<Void, Never> {
         let payload = PingPayload(
             id: UUID(), fromId: id, fromName: name, emoji: emoji,
-            sentAt: .now, team: identity.teamHash, gif: gif)
+            sentAt: .now, team: identity.teamHash, gif: gif, gifURL: gifURL)
         outgoing[peer.id] = OutgoingPing(
             id: payload.id, emoji: payload.emoji, state: .sending, sentAt: payload.sentAt)
         return track { [weak self, transport] in
@@ -264,7 +288,8 @@ final class AppModel {
             emoji: Self.sanitize(emoji: payload.emoji),
             sentAt: payload.sentAt,
             receivedAt: .now,
-            gif: payload.gif.flatMap { GIF.problem(with: $0) == nil ? $0 : nil })
+            gif: payload.gif.flatMap { GIF.problem(with: $0) == nil ? $0 : nil },
+            gifURL: payload.gifURL.flatMap { Klipy.isMediaURL($0) ? $0 : nil })
 
         if isFocused {
             inbox.append(ping)

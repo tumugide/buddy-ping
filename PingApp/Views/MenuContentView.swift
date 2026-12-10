@@ -135,6 +135,7 @@ private struct EmptyPeersView: View {
 
 private struct FooterView: View {
     @Environment(AppModel.self) private var model
+    @Environment(AppUpdater.self) private var updater
 
     var body: some View {
         HStack {
@@ -147,6 +148,11 @@ private struct FooterView: View {
                 }
             }
             Spacer()
+            if let version = updater.availableVersion {
+                Button("Update to \(version)…") { updater.checkForUpdates() }
+                    .foregroundStyle(Color.accentColor)
+                Spacer()
+            }
             Button("Quit Ping") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q")
         }

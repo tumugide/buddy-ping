@@ -2,15 +2,34 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Your GIF collection, shown under a teammate's row. Clicking one sends it to them.
+/// GIF search and your own collection, shown under a teammate's row. Clicking a GIF sends it.
 struct GIFPickerView: View {
     let peer: Peer
     @Environment(AppModel.self) private var model
     @Environment(GIFLibrary.self) private var library
 
+    @AppStorage("gifPicker.showsMine") private var showsMine = false
+
     private let columns = Array(repeating: GridItem(.fixed(70), spacing: 6), count: 4)
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Picker("Source", selection: $showsMine) {
+                Text("Search").tag(false)
+                Text("Mine").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            if showsMine {
+                collection
+            } else {
+                GIFSearchView(peer: peer)
+            }
+        }
+        .onDisappear { library.errorMessage = nil }
+    }
+
+    private var collection: some View {
         VStack(alignment: .leading, spacing: 8) {
             if library.items.isEmpty {
                 Text("Add a .gif file, or copy one and paste it here.")
@@ -38,7 +57,6 @@ struct GIFPickerView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .onDisappear { library.errorMessage = nil }
     }
 
     private func thumbnail(_ item: GIFLibrary.Item) -> some View {

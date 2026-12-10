@@ -37,6 +37,12 @@ struct PeerRow: View {
             if model.gifPickerPeerId == peer.id, peer.acceptsGIFs {
                 GIFPickerView(peer: peer)
             }
+            // A tooltip on a disabled button is easy to miss, so say why in the row.
+            if !peer.acceptsGIFs {
+                Text("For GIFs, \(peer.name) needs to update Ping.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
