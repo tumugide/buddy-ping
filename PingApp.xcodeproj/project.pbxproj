@@ -21,6 +21,7 @@
 		4F92ACB51532F85819D5BC32 /* GIFLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6358BE2D44146A42E86E7D98 /* GIFLibrary.swift */; };
 		528CB9425229FAD9FC9BB286 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C69502F37FA1F9D593E3BA /* InboxView.swift */; };
 		5C7392CD1C932D79794B7664 /* GIFTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB19F4BF06A1A4A0CA2F2DE6 /* GIFTests.swift */; };
+		6C293D37FB0C7F7AAD2A2596 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F6E719EAD07C7498F7D8F21 /* Assets.xcassets */; };
 		7250A345E0E85729098A1012 /* WireMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5480558FBB8A9B54D671C83E /* WireMessageTests.swift */; };
 		7A05DBC68FD94C102F07A903 /* FocusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28C93114CDFD0B48FA6860D /* FocusMonitor.swift */; };
 		8EB634AF42DB0E2899BEAA54 /* GIFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B32B55F585FBD0A31C1D962 /* GIFView.swift */; };
@@ -62,6 +63,7 @@
 		6358BE2D44146A42E86E7D98 /* GIFLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFLibrary.swift; sourceTree = "<group>"; };
 		7268E8A50544DA1F0D98FDF9 /* Klipy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Klipy.swift; sourceTree = "<group>"; };
 		7DE71B2E619513A00F3FE46E /* PingApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PingApp.entitlements; sourceTree = "<group>"; };
+		8F6E719EAD07C7498F7D8F21 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		956BEDB7DBD022145C638520 /* Ringer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ringer.swift; sourceTree = "<group>"; };
 		9B32B55F585FBD0A31C1D962 /* GIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GIFView.swift; sourceTree = "<group>"; };
 		9C43E316C7B3B98DDC23893E /* WireMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireMessage.swift; sourceTree = "<group>"; };
@@ -110,6 +112,7 @@
 		1D60FD27A731C3DB12C1A134 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				8F6E719EAD07C7498F7D8F21 /* Assets.xcassets */,
 				EEDABAD2B3C30B379881ED7F /* Info.plist */,
 				7DE71B2E619513A00F3FE46E /* PingApp.entitlements */,
 			);
@@ -236,6 +239,7 @@
 			buildConfigurationList = 702BCECD63521C90D01118A0 /* Build configuration list for PBXNativeTarget "PingApp" */;
 			buildPhases = (
 				BFF303FD177FEF13FA67DD8D /* Sources */,
+				EF03430F1FFE9CA338982D61 /* Resources */,
 				BFF7D75BFF4AC61553681769 /* Frameworks */,
 			);
 			buildRules = (
@@ -291,6 +295,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EF03430F1FFE9CA338982D61 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C293D37FB0C7F7AAD2A2596 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1F8771BE06153B190FF4E35B /* Sources */ = {

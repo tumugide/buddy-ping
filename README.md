@@ -1,6 +1,8 @@
+<img src="docs/icon.png" width="96" alt="Ping logo">
+
 # Ping
 
-A macOS menu bar app for pinging teammates. You send an emoji or a GIF, and it rings on their Mac with a floating card until they click it. If they have a Focus on, the ping arrives silently instead, and you see "🌙 Focusing" next to their name.
+A macOS menu bar app for pinging teammates. You send an emoji, a short message or a GIF, and it rings on their Mac with a floating card until they click it. If they have a Focus on, the ping arrives silently instead, and you see "🌙 Focusing" next to their name.
 
 v1 works on the **same network** (Bonjour, including peer-to-peer Wi-Fi). Internet pings are planned behind the same `PeerTransport` protocol.
 
@@ -10,6 +12,7 @@ v1 works on the **same network** (Bonjour, including peer-to-peer Wi-Fi). Intern
 - **Messages:** one JSON line over a short TCP connection, `ping` or `ack`. The sender's row moves through **Sending → Delivered → Queued 🌙 / Seen ✓**.
 - **GIF search:** click **GIF** next to a teammate and search [KLIPY](https://klipy.com) (Tenor's API was shut down in June 2026). The ping carries a link, and each Mac loads the GIF straight from KLIPY, so both need internet and KLIPY sees their requests. It needs a free key from [partner.klipy.com](https://partner.klipy.com/): enter it under Settings, or set the `KLIPY_APP_KEY` repository secret to build it into releases (anyone can extract it from a public build). Test keys allow 100 requests an hour; ask KLIPY for production access to lift that. Leave ads off for the key.
 - **Your own GIFs:** switch the picker to **Mine**. Fill the collection with **Add…** (choose files) or **Paste** (a copied `.gif` file or GIF image). The GIF travels inside the ping, so it needs no internet or third-party service. Limits: 5 MB, 2048 px per side, 600 frames. The collection keeps your 24 newest. The button is disabled for teammates on a version without GIF support.
+- **Messages:** type under a teammate's name and press Return (280 characters). Nothing is stored: no history, nothing on disk. A message lives in memory until you dismiss it, and quitting Ping discards unread ones. It crosses the local network unencrypted, like everything else Ping sends.
 - **Focus:** the app reads the system Focus through `INFocusStatusCenter`, polling every 5 s. There is also a manual **Do Not Disturb** switch. While focused, pings go to the inbox silently (the menu bar shows 🔔 + count) and the sender gets "Queued 🌙". If Focus starts mid-ring, the ringing stops and the pings move to the inbox.
 - **Ringing:** the chosen system sound repeats until every ping is dismissed. As a safety net, the sound (not the card) stops after 10 minutes unanswered.
 
@@ -75,6 +78,10 @@ It creates a self-signed code-signing certificate and a Sparkle key in `~/.ping-
 **Back up `~/.ping-signing`.** If it's lost, installed copies can never update again.
 
 To build the release files locally: `scripts/release.sh 0.1.0`. They land in `dist/`.
+
+## Logo and landing page
+
+The logo is `assets/logo.svg` (menu bar glyph: `assets/menubar.svg`). After changing either, run `swift scripts/make-icons.swift`. The one-page product site is `docs/index.html`.
 
 ## Layout
 

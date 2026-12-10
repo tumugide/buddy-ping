@@ -71,7 +71,7 @@ struct IncomingPingView: View {
                 PingCard(ping: ping, showsGIF: playing.contains(ping.id))
                     .contentShape(Rectangle())
                     .onTapGesture { model.acknowledge(ping) }
-                    .help("Click to dismiss")
+                    .help(ping.message == nil ? "Click to dismiss" : "Click to dismiss. The message isn't kept.")
             }
             if model.ringing.count > maxVisible {
                 Text("+\(model.ringing.count - maxVisible) more")
@@ -79,7 +79,7 @@ struct IncomingPingView: View {
                     .foregroundStyle(.secondary)
             }
             Button {
-                model.acknowledgeAllRinging()
+                model.acknowledgeRinging(shown: Set(visible.map(\.id)))
             } label: {
                 Text("Got it 👍")
                     .font(.body.weight(.semibold))
@@ -112,6 +112,13 @@ private struct PingCard: View {
     var body: some View {
         VStack(spacing: 8) {
             header
+            if let message = ping.message {
+                Text(message)
+                    .font(.body)
+                    .lineLimit(10)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             if showsGIF, let gif = ping.gif {
                 GIFView(data: gif, maxWidth: 288, maxHeight: 160)
             } else if showsGIF, let url = ping.gifURL {
@@ -119,8 +126,13 @@ private struct PingCard: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(ping.fromName) pinged you with \(ping.gif == nil && ping.gifURL == nil ? ping.emoji : "a GIF")")
+        .accessibilityLabel(spokenSummary)
         .accessibilityAddTraits(.isButton)
+    }
+
+    private var spokenSummary: String {
+        if let message = ping.message { return "\(ping.fromName) says: \(message)" }
+        return "\(ping.fromName) pinged you with \(ping.gif == nil && ping.gifURL == nil ? ping.emoji : "a GIF")"
     }
 
     private var header: some View {
@@ -130,7 +142,7 @@ private struct PingCard: View {
                 Text(ping.fromName)
                     .font(.headline)
                     .lineLimit(1)
-                Text("pinged you \(ping.receivedAt, style: .relative) ago")
+                Text("\(ping.message == nil ? "pinged" : "messaged") you \(ping.receivedAt, style: .relative) ago")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

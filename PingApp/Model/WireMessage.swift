@@ -11,6 +11,8 @@ struct PingPayload: Codable, Sendable, Equatable {
     var gif: Data? = nil
     /// A GIF found through search, fetched by the receiver from KLIPY.
     var gifURL: URL? = nil
+    /// A short note. Only ever held in memory, on both ends.
+    var message: String? = nil
 }
 
 enum AckState: String, Codable, Sendable {

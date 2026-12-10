@@ -14,6 +14,7 @@ struct Peer: Identifiable, Hashable, Sendable {
     var acceptsGIFs = false
     /// Also understands GIFs sent as a link.
     var acceptsGIFLinks = false
+    var acceptsMessages = false
 }
 
 /// A ping someone sent us.
@@ -26,6 +27,7 @@ struct Ping: Identifiable, Hashable, Sendable {
     let receivedAt: Date
     var gif: Data? = nil
     var gifURL: URL? = nil
+    var message: String? = nil
 }
 
 /// The last ping we sent to a given teammate, and how far it got.

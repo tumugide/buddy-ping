@@ -125,6 +125,7 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
         txt["name"] = String(identity.name.prefix(60))
         txt["team"] = identity.teamHash
         txt["status"] = status.rawValue
+        txt["msg"] = "1"
         // 1: GIFs inside the ping. 2: also GIF links.
         txt["gif"] = "2"
         return NWListener.Service(name: identity.id, type: Self.serviceType, txtRecord: txt)
@@ -246,7 +247,8 @@ final class BonjourTransport: PeerTransport, @unchecked Sendable {
                 name: txt["name"] ?? "Unknown",
                 status: PeerStatus(rawValue: txt["status"] ?? "") ?? .available,
                 acceptsGIFs: ["1", "2"].contains(txt["gif"] ?? ""),
-                acceptsGIFLinks: txt["gif"] == "2")
+                acceptsGIFLinks: txt["gif"] == "2",
+                acceptsMessages: txt["msg"] == "1")
         }
         self.endpoints = endpoints
         let sorted = peers.values.sorted {

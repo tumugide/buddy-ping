@@ -235,6 +235,57 @@ final class FakeTransport: PeerTransport, @unchecked Sendable {
         #expect(model.ringing.map(\.gifURL) == [good.gifURL, nil])
     }
 
+    private let messagingBob = Peer(id: "bob", name: "Bob", status: .available, acceptsMessages: true)
+
+    @Test func sendingAMessageClearsTheDraft() async {
+        model.drafts["bob"] = "  lunch?  "
+        await model.sendDraft(to: messagingBob)?.value
+        guard case .ping(let sent)? = transport.sent.last?.message else {
+            Issue.record("expected a ping to be sent")
+            return
+        }
+        #expect(sent.message == "lunch?")
+        #expect(sent.emoji == AppModel.messageEmoji)
+        #expect(model.drafts["bob"] == nil)
+    }
+
+    @Test func aFailedMessageComesBackAsADraft() async {
+        transport.failSends = true
+        model.drafts["bob"] = "lunch?"
+        await model.sendDraft(to: messagingBob)?.value
+        #expect(model.drafts["bob"] == "lunch?")
+    }
+
+    @Test func receivedMessagesAreTrimmedAndCapped() {
+        var payload = incoming()
+        payload.message = String(repeating: "a", count: 1000)
+        model.handle(.received(.ping(payload)))
+        #expect(model.ringing.first?.message?.count == AppModel.maxMessageLength)
+    }
+
+    @Test func gotItKeepsMessagesThatWereNotShown() {
+        var hidden = incoming(from: "bob")
+        hidden.message = "unread"
+        model.handle(.received(.ping(hidden)))
+        model.handle(.received(.ping(incoming(from: "carol"))))
+        model.acknowledgeRinging(shown: [])
+        #expect(model.ringing.map(\.message) == ["unread"])
+        #expect(ringer.isRinging)
+    }
+
+    @Test func messagesAreNeverWrittenToDisk() {
+        let suite = "PingAppTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        let model = AppModel(defaults: defaults, transport: transport, focus: focus, ringer: ringer)
+        model.updateProfile(name: "Me", teamCode: team)
+        model.drafts["bob"] = "secret draft"
+        var payload = incoming()
+        payload.message = "secret message"
+        model.handle(.received(.ping(payload)))
+        let stored = String(describing: defaults.persistentDomain(forName: suite) ?? [:])
+        #expect(!stored.contains("secret"))
+    }
+
     @Test func emojiParsingAndSanitizing() {
         #expect(AppModel.parseEmojis("👋 ☕️👋🍕") == ["👋", "☕️", "🍕"])
         #expect(AppModel.parseEmojis("   ") == AppModel.parseEmojis(AppModel.defaultQuickEmojis))

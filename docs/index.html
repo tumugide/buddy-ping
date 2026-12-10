@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ping: get a teammate's attention on their Mac</title>
+<meta name="description" content="A macOS menu bar app that sends an emoji, a short message or a GIF to teammates on the same network. Free, with no account and no server.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root { --bg:#fffaf8; --text:#1d1418; --muted:#6b5d63; --card:#fff; --line:#f0e1e0; --accent:#c8205f; --btn:#d1265f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161013; --text:#f7eef1; --muted:#b9a8ae; --card:#221a1e; --line:#382a30; --accent:#ff7da6; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:0 24px; }
+  section { padding:56px 0; border-top:1px solid var(--line); }
+  h1 { font-size:clamp(34px, 6vw, 54px); line-height:1.08; letter-spacing:-.025em; margin:20px 0 16px; text-wrap:balance; }
+  h2 { font-size:28px; letter-spacing:-.015em; margin:0 0 24px; }
+  h3 { font-size:18px; margin:0 0 4px; }
+  p { margin:0 0 12px; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center; padding:64px 0 72px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:22px; }
+  .button { display:inline-block; background:var(--btn); color:#fff; text-decoration:none; font-weight:600; padding:13px 24px; border-radius:999px; margin:12px 0; }
+  .button:hover { filter:brightness(1.08); }
+  .alert { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 24px 60px -24px rgba(80,10,40,.35); max-width:340px; width:100%; justify-self:center; }
+  .from { display:flex; gap:14px; align-items:center; }
+  .from .emoji { font-size:42px; transform-origin:bottom; animation:wiggle 1.8s ease-in-out infinite; }
+  .from small { display:block; color:var(--muted); }
+  .got { background:var(--btn); color:#fff; text-align:center; border-radius:999px; padding:7px; font-weight:600; margin-top:14px; }
+  @keyframes wiggle { 0%,60%,100% { rotate:0deg } 10%,30% { rotate:-10deg } 20%,40% { rotate:10deg } }
+  @media (prefers-reduced-motion: reduce) { .from .emoji { animation:none; } }
+  .features { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; }
+  .features div { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .features p { color:var(--muted); margin:0; }
+  ol { padding-left:22px; }
+  li { margin-bottom:10px; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow-x:auto; font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:15px; }
+  @media (max-width:720px) { .hero { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <div class="brand"><img src="icon.png" width="44" height="44" alt=""> Ping</div>
+      <h1>Get their attention without leaving your desk.</h1>
+      <p class="muted">Ping is a menu bar app for teammates on the same network. Send an emoji, a short message or a GIF, and it rings on their Mac until they click it.</p>
+      <a class="button" href="https://github.com/tumugide/buddy-ping/releases/latest/download/Ping.dmg">Download for Mac</a>
+      <p class="muted"><small>Free. macOS 14 or later. No account.</small></p>
+    </div>
+    <div class="alert" role="img" aria-label="An incoming ping from Amara: lunch in ten?">
+      <div class="from">
+        <span class="emoji">💬</span>
+        <div><strong>Amara</strong><small>messaged you just now</small></div>
+      </div>
+      <p style="margin-top:10px">Lunch in ten?</p>
+      <div class="got">Got it 👍</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>What you can send</h2>
+    <div class="features">
+      <div><h3>👋 Emoji pings</h3><p>One click. Pick your own set of up to eight.</p></div>
+      <div><h3>💬 Messages</h3><p>Up to 280 characters. No history, and nothing written to disk.</p></div>
+      <div><h3>🎞️ GIFs</h3><p>Search KLIPY, or send your own files.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>It knows when to stay quiet</h2>
+    <div class="features">
+      <div><h3>🌙 Focus</h3><p>When Ping detects a Focus, pings wait silently and the sender sees “Queued”. A Do Not Disturb switch does the same.</p></div>
+      <div><h3>✓ Seen</h3><p>You can tell when your ping was delivered, queued or seen.</p></div>
+      <div><h3>🔄 Updates itself</h3><p>New versions are offered in the menu, and unsigned updates are refused.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Set up in a minute</h2>
+    <ol>
+      <li>Download <strong>Ping.dmg</strong> and drag Ping to Applications.</li>
+      <li>Ping is self-signed and not notarized by Apple, so macOS blocks the first launch. Run this once in Terminal:
+        <pre><code>xattr -dr com.apple.quarantine /Applications/Ping.app</code></pre>
+      </li>
+      <li>Open Ping, allow Local Network access, and enter your name and a team code.</li>
+      <li>Teammates who use the same code appear in the menu.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Privacy, plainly</h2>
+    <p>Pings and messages go directly between Macs on your network. Ping has no server of its own and keeps no message history.</p>
+    <p>Traffic on the local network is <strong>not encrypted</strong>, so don't send passwords or anything sensitive. The team code limits who you see; it is not a lock.</p>
+    <p>GIF search and searched GIFs load from KLIPY, which sees those requests. Update checks go to GitHub.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/tumugide/buddy-ping">Source on GitHub</a> · <a href="https://github.com/tumugide/buddy-ping/releases">Release notes</a>
+  </footer>
+</main>
+</body>
+</html>

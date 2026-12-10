@@ -17,7 +17,19 @@ struct InboxView: View {
                         .font(.caption)
                 }
             }
-            ForEach(model.inbox.reversed()) { ping in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(model.inbox.reversed()) { ping in
+                        row(ping)
+                    }
+                }
+            }
+            .frame(maxHeight: 240)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func row(_ ping: Ping) -> some View {
                 HStack(spacing: 10) {
                     if let gif = ping.gif {
                         GIFView(data: gif, maxWidth: 64, maxHeight: 48)
@@ -33,12 +45,15 @@ struct InboxView: View {
                         Text("\(ping.receivedAt, style: .relative) ago")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        if let message = ping.message {
+                            Text(message)
+                                .font(.callout)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     Spacer()
                     Button("Seen") { model.acknowledge(ping) }
                         .controlSize(.small)
                 }
-            }
-        }
     }
 }

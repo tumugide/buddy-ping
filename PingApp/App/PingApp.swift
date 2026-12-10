@@ -48,7 +48,11 @@ struct MenuBarLabel: View {
         } else if !model.inbox.isEmpty {
             Text("\(Image(systemName: "bell.badge.fill")) \(model.inbox.count)")
         } else {
-            Image(systemName: model.isFocused ? "moon.fill" : "hand.wave.fill")
+            if model.isFocused {
+                Image(systemName: "moon.fill")
+            } else {
+                Image("MenuBarIcon").accessibilityLabel("Ping")
+            }
         }
     }
 }

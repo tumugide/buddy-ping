@@ -31,6 +31,10 @@ private struct HeaderView: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 6) {
             HStack {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 34, height: 34)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Ping").font(.headline)
                     if model.isOnboarded {

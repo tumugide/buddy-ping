@@ -21,6 +21,8 @@ final class AppModel {
     static let gifEmoji = "🎞️"
     /// Queued GIFs are held in memory, so only the newest few keep theirs.
     static let maxQueuedGIFs = 20
+    static let maxMessageLength = 280
+    static let messageEmoji = "💬"
 
     private enum Keys {
         static let id = "identity.id"
@@ -77,6 +79,8 @@ final class AppModel {
     /// The teammate whose GIF picker is open. Kept here so it survives the menu closing
     /// while a file is being chosen.
     var gifPickerPeerId: String?
+    /// Unsent message text per teammate. Memory only: messages are never written to disk.
+    var drafts: [String: String] = [:]
 
     var identity: Identity { Identity(id: id, name: name, teamCode: teamCode) }
     var isFocused: Bool { manualDND || systemFocused }
@@ -168,7 +172,10 @@ final class AppModel {
         self.teamCode = teamCode
         defaults.set(name, forKey: Keys.name)
         defaults.set(teamCode, forKey: Keys.teamCode)
-        if teamChanged { outgoing = [:] }
+        if teamChanged {
+            outgoing = [:]
+            drafts = [:]
+        }
         if transportStarted {
             transport.update(identity: identity, status: status)
         } else {
@@ -199,10 +206,27 @@ final class AppModel {
         deliver(emoji: Self.gifEmoji, gifURL: gifURL, to: peer)
     }
 
-    private func deliver(emoji: String, gif: Data? = nil, gifURL: URL? = nil, to peer: Peer) -> Task<Void, Never> {
+    /// Sends the draft for `peer`, putting it back if it couldn't be delivered.
+    @discardableResult
+    func sendDraft(to peer: Peer) -> Task<Void, Never>? {
+        guard peer.acceptsMessages, let text = Self.sanitize(message: drafts[peer.id]) else { return nil }
+        drafts[peer.id] = nil
+        let delivery = deliver(emoji: Self.messageEmoji, message: text, to: peer)
+        return track { [weak self] in
+            await delivery.value
+            guard let self, case .failed = outgoing[peer.id]?.state, (drafts[peer.id] ?? "").isEmpty
+            else { return }
+            drafts[peer.id] = text
+        }
+    }
+
+    private func deliver(
+        emoji: String, gif: Data? = nil, gifURL: URL? = nil, message: String? = nil, to peer: Peer
+    ) -> Task<Void, Never> {
         let payload = PingPayload(
             id: UUID(), fromId: id, fromName: name, emoji: emoji,
-            sentAt: .now, team: identity.teamHash, gif: gif, gifURL: gifURL)
+            sentAt: .now, team: identity.teamHash, gif: gif, gifURL: gifURL,
+            message: message)
         outgoing[peer.id] = OutgoingPing(
             id: payload.id, emoji: payload.emoji, state: .sending, sentAt: payload.sentAt)
         return track { [weak self, transport] in
@@ -289,7 +313,8 @@ final class AppModel {
             sentAt: payload.sentAt,
             receivedAt: .now,
             gif: payload.gif.flatMap { GIF.problem(with: $0) == nil ? $0 : nil },
-            gifURL: payload.gifURL.flatMap { Klipy.isMediaURL($0) ? $0 : nil })
+            gifURL: payload.gifURL.flatMap { Klipy.isMediaURL($0) ? $0 : nil },
+            message: Self.sanitize(message: payload.message))
 
         if isFocused {
             inbox.append(ping)
@@ -297,7 +322,12 @@ final class AppModel {
             sendAck(for: ping, state: .queued)
         } else {
             ringing.append(ping)
-            if ringing.count > 20 { ringing.removeFirst(ringing.count - 20) }
+            if ringing.count > 20 {
+                // Nothing is stored, so keep the overflow in the inbox rather than losing it.
+                inbox.append(contentsOf: ringing.prefix(ringing.count - 20))
+                ringing.removeFirst(ringing.count - 20)
+                trimQueuedGIFs()
+            }
             ringer.start(sound: soundName)
             presenter?.setVisible(true)
         }
@@ -319,6 +349,14 @@ final class AppModel {
 
     func acknowledgeAllRinging() {
         for ping in ringing { acknowledge(ping) }
+    }
+
+    /// "Got it" on the card: dismisses what was on screen, but never a message that
+    /// was still hidden behind "+N more", since it couldn't be read again.
+    func acknowledgeRinging(shown: Set<UUID>) {
+        for ping in ringing where shown.contains(ping.id) || ping.message == nil {
+            acknowledge(ping)
+        }
     }
 
     func acknowledgeInbox() {
@@ -354,6 +392,11 @@ final class AppModel {
         let trimmed = emoji.trimmingCharacters(in: .whitespacesAndNewlines)
         let limited = String(trimmed.prefix(4))
         return limited.isEmpty ? "👋" : limited
+    }
+
+    static func sanitize(message: String?) -> String? {
+        let trimmed = (message ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : String(trimmed.prefix(maxMessageLength))
     }
 
     static func parseEmojis(_ string: String) -> [String] {

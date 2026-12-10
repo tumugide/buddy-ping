@@ -31,19 +31,40 @@ struct PeerRow: View {
                         .help("Ping \(peer.name) with \(emoji)")
                         .accessibilityLabel("Ping \(peer.name) with \(emoji)")
                 }
-                Spacer(minLength: 4)
+            }
+            HStack(spacing: 6) {
+                messageField
                 gifButton
             }
             if model.gifPickerPeerId == peer.id, peer.acceptsGIFs {
                 GIFPickerView(peer: peer)
             }
             // A tooltip on a disabled button is easy to miss, so say why in the row.
-            if !peer.acceptsGIFs {
-                Text("For GIFs, \(peer.name) needs to update Ping.")
+            if !peer.acceptsGIFs || !peer.acceptsMessages {
+                Text("For \(peer.acceptsGIFs ? "messages" : "GIFs and messages"), \(peer.name) needs to update Ping.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    @ViewBuilder private var messageField: some View {
+        let draft = Binding(
+            get: { model.drafts[peer.id] ?? "" },
+            set: { model.drafts[peer.id] = String($0.prefix(AppModel.maxMessageLength)) })
+        TextField("Message \(peer.name)", text: draft)
+            .textFieldStyle(.roundedBorder)
+            .onSubmit { model.sendDraft(to: peer) }
+            .disabled(!peer.acceptsMessages)
+        Button {
+            model.sendDraft(to: peer)
+        } label: {
+            Image(systemName: "paperplane.fill")
+        }
+        .buttonStyle(.borderless)
+        .disabled(!peer.acceptsMessages || AppModel.sanitize(message: draft.wrappedValue) == nil)
+        .help("Send message")
+        .accessibilityLabel("Send message to \(peer.name)")
     }
 
     private var gifButton: some View {
